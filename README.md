@@ -17,3 +17,7 @@ Copia la carpeta `EnglishLink` en `World of Warcraft\_forever_\Interface\AddOns`
 ## Créditos
 
 Los títulos de las misiones salen de [QuestieDB](https://github.com/Questie/Questie).
+
+## Licencia
+
+[GPL-3.0](LICENSE)
