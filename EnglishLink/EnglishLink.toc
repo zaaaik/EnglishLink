@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: EnglishLink
+## Notes: Linkea objetos con su nombre en ingles.
+## Version: 1.1
+## IconTexture: Interface\AddOns\EnglishLink\Media\minimap
+## SavedVariables: EnglishLinkScanDB, EnglishLinkDB
+
+Data.lua
+Link.lua
+UI.lua
+Scan.lua
