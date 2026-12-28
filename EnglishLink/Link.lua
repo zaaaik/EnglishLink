@@ -38,28 +38,15 @@ local function Translate(link, id, extra, name)
     return link .. extra .. "|h[" .. english .. "]|h"
 end
 
--- las recetas se linkean como "Profesión: Receta"
-local PROFESSIONS = {
-    ["Alquimia"] = "Alchemy", ["Herrería"] = "Blacksmithing", ["Encantamiento"] = "Enchanting",
-    ["Ingeniería"] = "Engineering", ["Peletería"] = "Leatherworking", ["Sastrería"] = "Tailoring",
-    ["Cocina"] = "Cooking", ["Primeros auxilios"] = "First Aid", ["Minería"] = "Mining",
-}
-
 local TABLES = { spell = "EnglishLinkSpells", enchant = "EnglishLinkSpells", quest = "EnglishLinkQuests" }
 
 local function TranslateOther(link, kind, id, extra, name)
-    -- "enchant" es una receta de la ventana de profesión: va con los planos
+    -- "enchant" es una receta de la ventana de profesión: va con los planos.
+    -- Va sin "Herrería: " delante: con el prefijo en inglés el servidor quita el enlace.
     if not On(kind == "quest" and "quests" or kind == "enchant" and "plans" or "spells") then return end
     local names = TABLES[kind] and _G[TABLES[kind]]
     local english = names and names[tonumber(id)]
     if not english then return end
-    if kind == "enchant" then
-        local prof = name:match("^(.-): ")
-        if prof then
-            if not PROFESSIONS[prof] then return end
-            english = PROFESSIONS[prof] .. ": " .. english
-        end
-    end
     return link .. extra .. "|h[" .. english .. "]|h"
 end
 
